@@ -28,6 +28,8 @@ export class ThoughtDetails implements OnInit {
         next: (res) => {
           this.thought = res;
           console.log(this.thought);
+          console.log(this.thought.user);
+          
           
         },
         error: (err) => {

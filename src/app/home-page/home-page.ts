@@ -42,6 +42,15 @@ export class HomePage implements OnInit {
         console.error('Error fetching thoughts', err);
       }
     });
+     this._ageService.getAges().subscribe({
+      next: (ages: Age[]) => {
+        this.ageOptions = ages;
+      },
+      error: (err: any) => {
+        console.error('Error fetching ages:', err);
+
+      }
+    });
   }
 
   //פונקצית המרת התמונה

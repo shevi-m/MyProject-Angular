@@ -13,6 +13,6 @@ export class AgeService {
   private baseUrl = 'http://localhost:8080/api/age';
 
    getAges(): Observable<Age[]> {
-    return this.http.get<Age[]>(`${this.baseUrl}/getAllAges`);
+    return this.http.get<Age[]>(`${this.baseUrl}/getAges`);
   }
 }

@@ -8,8 +8,8 @@ export class Users{
     eMail!:string;
     image!:string;
     imagePath!:string;
-    toughtsList!:Thought[];
-    responseList!:Responses[];
-    likeList!:Likes[];
+    // toughtsList!:Thought[];
+    // responseList!:Responses[];
+    // likeList!:Likes[];
 
 }
