@@ -26,6 +26,7 @@
             <img [src]="getImageUrl(thought.image)" alt="תמונת הגיג" class="thought-image" />
         </div>
         }
+        @else {}
 
         <div class="like-count">
             <span class="like-icon">❤️</span> 159K
@@ -39,7 +40,7 @@
 
         <div class="user-info-box">
             <p class="username-label">שם משתמש</p>
-            <!-- <div class="username-content">@{{ thought.userName || 'אנונימי' }}</div> -->
+            <div class="username-content">@{{ thought.user.userName || 'אנונימי' }}</div>
             <hr class="separator">
         </div>
 
@@ -63,6 +64,8 @@
             </div>
         </div>
     </aside>
+
+    <button class="button" (click)="responsing(thought.id)">הוסף תגובה ➡️</button>
 
 </div>
 } @else {
