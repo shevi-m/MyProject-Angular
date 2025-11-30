@@ -28,7 +28,7 @@ export class UploadThought {
   ) { }
 
   user: Users | null = null;
-  thought!: Thought;
+  // thought!: Thought;
 
   ngOnInit(): void {
     //
@@ -116,15 +116,16 @@ export class UploadThought {
     //     responseList: [],
     //     likesList: []
     // };
-    this._thoughtsService.uploadingThought(this.thought).subscribe({
+
+    this._thoughtsService.uploadingThought(uploadData).subscribe({
       next: (res) => {
-        console.log(this.thought);
+        console.log(uploadData);
 
         console.log(res);
       },
       error: (err) => {
-        console.log(this.thought);
-        console.log(this.thought.user.id);
+        // console.log(this.thought);
+        // console.log(this.thought.user.id);
 
         console.log(err);
       }

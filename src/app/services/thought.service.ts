@@ -27,7 +27,8 @@ export class ThoughtService {
     return this.http.get<Thought[]>(`${this.baseUrl}/getThoughtsByUserId/${userId}`);
   }
 
-  uploadingThought(thought: Thought): Observable<any> {
+    // uploadingThought(thought: Thought): Observable<any> {
+  uploadingThought(thought:FormData ): Observable<any> {
     return this.http.post(`${this.baseUrl}/uploadThought`, thought, { withCredentials: true });
   }
 

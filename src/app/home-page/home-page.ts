@@ -23,13 +23,16 @@ export class HomePage implements OnInit {
   ageOptions: Age[] = [];
 
 
+
   constructor(private service: ThoughtService, private sanitizer: DomSanitizer, private router: Router, private _ageService: AgeService, private _categoryService: CategoryService,private cdRef:ChangeDetectorRef) { }
+
 
   ngOnInit(): void {
     this.service.getThoughts().subscribe({
       next: (data) => {
         console.log("thoughts came from server");
-        this.cdRef.detectChanges();
+//לרענן את התצוגה
+          this.cdRef.detectChanges();
         this.displayedThoughts = data;
       },
       error: (err) => {
@@ -39,8 +42,9 @@ export class HomePage implements OnInit {
     this._categoryService.getCategories().subscribe({
       next: (data) => {
         console.log("categories came from server");
-
         this.categories = data;
+        //לרענן את התצוגה
+          this.cdRef.detectChanges();
       },
       error: (err) => {
         console.error('Error fetching thoughts', err);

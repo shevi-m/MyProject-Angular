@@ -39,50 +39,7 @@
     </div> 
 
 
-    @if (displayedThoughts.length > 0) {
-    <section class="thoughts-grid">
-        @for (x of displayedThoughts; track x.id) {
-        <article class="thought-card" (click)="showDetails(x)">
-            <div class="card-header">
-                <img [src]="getImageUrl(x.user.image)" 
-                             alt="תמונת פרופיל" 
-                             class="user-avatar" 
-                             *ngIf="x.user.image">
-                        <div class="user-info">
-                            <span class="username">@{{ x.user.userName || 'אנונימי' }}</span>
-                            </div>
-            </div>
 
-            <div class="card-content">
-                <h3 class="thought-title">{{ x.title }}</h3>
-                <p class="thought-description">{{ x.desc }}</p>
-
-                @if (x.image) {
-                <div class="image-wrapper">
-                    <img [src]="getImageUrl(x.image)" alt="תמונת הגיג" class="thought-image" />
-                </div>
-                }
-                @else{
-
-                }
-            </div>
-
-            <div class="card-footer">
-                <!-- <button (click)="checkLike()">❤️</button> -->
-                <button>❤️</button>
-                <span class="interaction-count">{{ x.likesList }}</span>
-                <!-- <span class="interaction-count">💬 {{ x.responseList }}</span> -->
-
-                <button class="button">
-                    לצפייה ותגובה ➡️
-                </button>
-            </div>
-        </article>
-        }
-    </section>
-    } @else {
-    <p class="no-thoughts">אין עדיין הגיגים להצגה. בוא והוסף אחד!</p>
-    }
 
     
     <div>
