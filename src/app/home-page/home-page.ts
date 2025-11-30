@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { ThoughtService } from '../services/thought.service';
 import { Thought } from '../models/thought.model';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
@@ -23,13 +23,13 @@ export class HomePage implements OnInit {
   ageOptions: Age[] = [];
 
 
-  constructor(private service: ThoughtService, private sanitizer: DomSanitizer, private router: Router, private _ageService: AgeService, private _categoryService: CategoryService) { }
+  constructor(private service: ThoughtService, private sanitizer: DomSanitizer, private router: Router, private _ageService: AgeService, private _categoryService: CategoryService,private cdRef:ChangeDetectorRef) { }
 
   ngOnInit(): void {
     this.service.getThoughts().subscribe({
       next: (data) => {
         console.log("thoughts came from server");
-
+        this.cdRef.detectChanges();
         this.displayedThoughts = data;
       },
       error: (err) => {
