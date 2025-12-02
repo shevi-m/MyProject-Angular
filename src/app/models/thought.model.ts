@@ -11,8 +11,8 @@ export class Thought{
     image!:string;
     desc!:string;
     date!:Date;
-    user!:Users;
-    category!:Category;
+    userDTO!:Users;
+    categoryDTO!:Category;
     age!:Age;
     responseList?:Responses[];
     likesList?:Likes[];

@@ -3,6 +3,8 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { UsersService } from '../services/users.service';
 import { Router } from '@angular/router';
 import { error } from 'console';
+import SignIn from '../models/signIn.model';
+import { UploadThought } from '../upload-thought/upload-thought';
 
 @Component({
   selector: 'app-sign-up',
@@ -18,8 +20,7 @@ export class SignUp implements OnInit {
   public signUpForm: FormGroup = new FormGroup({
     'userName': new FormControl("", Validators.required),
     'password': new FormControl("", Validators.required),
-    'eMail': new FormControl("", Validators.required),
-    // 'userimageName': new FormControl("", Validators.required),
+    'email': new FormControl("", Validators.required),
   });
 
   constructor(public _usersService: UsersService, private router: Router) { }
@@ -31,31 +32,47 @@ export class SignUp implements OnInit {
       this.selectedFile = event.target.files[0];
     }
   }
+
+
   signingUp() {
+    const formValue = this.signUpForm.value;
     console.log(this.signUpForm.value);
+    const userObject = {
+      userName: formValue.userName,
+      email: formValue.email,
+      password: formValue.password
+    };
+    const userJsonString = JSON.stringify(userObject);
+    const userBlob = new Blob([userJsonString], { type: 'application/json' });
     const uploadData = new FormData();
+
     if (this.selectedFile) {
       uploadData.append('image', this.selectedFile, this.selectedFile.name);
     }
-    uploadData.append('userName', this.signUpForm.get('userName')!.value);
-    uploadData.append('eMail', this.signUpForm.get('eMail')!.value);
-    uploadData.append('password', this.signUpForm.get('password')!.value);
+    uploadData.append('user', userBlob);
+  
     this._usersService.singingUp(uploadData).subscribe({
       next: (res) => {
         console.log(res);
-        // localStorage.setItem("userId", res.id);
-        // this.router.navigate(["?"]);
-
+        alert("נרשמת בהצלחה!");
+        this._usersService.signIn( this.signUpForm)
       },
       error: (err) => {
         console.log(err);
-
       }
     })
-    this.goToAccount();
   }
+
   goToAccount() {
-    this.router.navigate(['/home-page']);
+    this.router.navigate(['/my-account']);
   }
 
 }
+// localStorage.setItem("userId", res.id);
+// this.router.navigate(["?"]);
+
+// 'userimageName': new FormControl("", Validators.required),
+
+// uploadData.append('userName', this.signUpForm.get('userName')!.value);
+// uploadData.append('eMail', this.signUpForm.get('eMail')!.value);
+// uploadData.append('password', this.signUpForm.get('password')!.value);

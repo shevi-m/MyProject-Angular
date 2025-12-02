@@ -30,7 +30,7 @@
     <div class="categories-buttons">
         @for (cat of categories; track cat.categoryName) {
         <button (click)="filterByCategory(cat.categoryName)">
-            {{ cat }}
+            {{ cat.categoryName }}
         </button>
         }@empty {
         <p>אין קטגוריות להצגה</p>
@@ -38,6 +38,56 @@
         <button (click)="showAll()">הצג הכל</button>
     </div> 
 
+
+    @if (displayedThoughts.length > 0) {
+    <section class="thoughts-grid">
+        @for (x of displayedThoughts; track x.id) {
+        <article class="thought-card" (click)="showDetails(x)">
+            <div class="card-header">
+                @if(x.userDTO.image!=null){
+                <img [src]="getImageUrl(x.userDTO.image)" 
+                             alt="תמונת פרופיל" 
+                             class="user-avatar" >
+                            }
+                            @else {
+                                {{x.userDTO.image}}
+                                <!-- <img [src]="profileImageUrl" alt="תמונת ברירת מחדל" class="user-avatar"> -->
+                            } 
+                         <div class="user-info">
+                            <span class="username">@{{ x.userDTO.userName || 'אנונימי' }}</span>
+                            </div> 
+            </div>
+
+            <div class="card-content">
+                <h3 class="thought-title">{{ x.title }}</h3>
+                <p class="thought-description">{{ x.desc }}</p>
+
+                @if (x.image) {
+                <div class="image-wrapper">
+                    <img [src]="getImageUrl(x.image)" alt="תמונת הגיג" class="thought-image" />
+                </div>
+                }
+                @else{
+
+                }
+            </div>
+
+            <div class="card-footer">
+                <!-- <button (click)="checkLike()">❤️</button> -->
+                <button>❤️</button>
+                <!-- <span class="interaction-count">{{ x.age.ageName }}</span> -->
+                
+
+                <button class="button">
+                    לצפייה ותגובה ➡️
+                </button>
+            </div>
+        </article>
+        }
+    </section>
+    } @else {
+    <p class="no-thoughts">אין עדיין הגיגים להצגה. בוא והוסף אחד!</p>
+    }
 
 
 
@@ -52,8 +102,6 @@
             }
         </select>
     </div>
-
-
 
     <button class="button" (click)="signingIn()">sign in</button>
     <button class="button" (click)="signingUp()">sign up</button>

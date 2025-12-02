@@ -30,7 +30,7 @@ export class ThoughtDetails implements OnInit {
           //לרענן את התצוגה
           this.cdRef.detectChanges();
           console.log(this.thought);
-          console.log(this.thought.user);
+          console.log(this.thought.userDTO);
           
           
 

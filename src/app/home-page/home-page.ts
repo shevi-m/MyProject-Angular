@@ -1,13 +1,14 @@
-import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, Inject, OnInit, PLATFORM_ID } from '@angular/core';
 import { ThoughtService } from '../services/thought.service';
 import { Thought } from '../models/thought.model';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import { Router, RouterLink, RouterModule } from "@angular/router";
-import { CommonModule } from '@angular/common';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { AgeService } from '../services/age.service';
 import { Age } from '../models/age.model';
 import { CategoryService } from '../services/category.service';
 import { Category } from '../models/category.model';
+import { UsersService } from '../services/users.service';
 
 @Component({
   selector: 'app-home-page',
@@ -23,17 +24,17 @@ export class HomePage implements OnInit {
   ageOptions: Age[] = [];
 
 
-
-  constructor(private service: ThoughtService, private sanitizer: DomSanitizer, private router: Router, private _ageService: AgeService, private _categoryService: CategoryService,private cdRef:ChangeDetectorRef) { }
+  constructor(private service: ThoughtService, private sanitizer: DomSanitizer, private router: Router, private _ageService: AgeService, private _categoryService: CategoryService, private cdRef: ChangeDetectorRef, private _usersService: UsersService,@Inject(PLATFORM_ID) private platformId: Object) { }
 
 
   ngOnInit(): void {
     this.service.getThoughts().subscribe({
       next: (data) => {
         console.log("thoughts came from server");
-//לרענן את התצוגה
-          this.cdRef.detectChanges();
+        //לרענן את התצוגה
+        this.cdRef.detectChanges();
         this.displayedThoughts = data;
+        this.listOfThoughts = data;
       },
       error: (err) => {
         console.error('Error fetching thoughts', err);
@@ -44,13 +45,13 @@ export class HomePage implements OnInit {
         console.log("categories came from server");
         this.categories = data;
         //לרענן את התצוגה
-          this.cdRef.detectChanges();
+        this.cdRef.detectChanges();
       },
       error: (err) => {
         console.error('Error fetching thoughts', err);
       }
     });
-     this._ageService.getAges().subscribe({
+    this._ageService.getAges().subscribe({
       next: (ages: Age[]) => {
         this.ageOptions = ages;
       },
@@ -58,7 +59,7 @@ export class HomePage implements OnInit {
         console.error('Error fetching ages:', err);
 
       }
-    });
+    });  
   }
 
   //פונקצית המרת התמונה
@@ -70,7 +71,7 @@ export class HomePage implements OnInit {
 
   filterByCategory(categoryName: string) {
     this.displayedThoughts = this.listOfThoughts.filter(
-      t => t.category.categoryName === categoryName
+      t => t.categoryDTO.categoryName === categoryName
     );
   }
 
@@ -104,9 +105,8 @@ export class HomePage implements OnInit {
   signingUp() {
     this.router.navigate(['/sign-up']);
   }
-
   signingOut() {
-    this.router.navigate(['/sign-out']);
+    this._usersService.signOut();
   }
 
   myAccount() {

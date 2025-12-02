@@ -1,6 +1,6 @@
 export default class SignIn {
     userName!:string
     password!:string
-    eMail!:string
+    email!:string
     // imagePath!:string
 }

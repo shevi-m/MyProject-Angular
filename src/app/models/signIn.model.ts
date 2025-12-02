@@ -1,4 +1,4 @@
 export default class SignIn {
-    eMail!: String
+    email!: String
     password!: String
 }

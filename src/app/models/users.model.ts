@@ -5,11 +5,11 @@ export class Users{
     id!:number;
     userName!:string;
     password!:string;
-    eMail!:string;
+    email!:string;
     image!:string;
     imagePath!:string;
-    // toughtsList!:Thought[];
-    // responseList!:Responses[];
-    // likeList!:Likes[];
+    toughtsList!:Thought[];
+    responseList!:Responses[];
+    likeList!:Likes[];
 
 }

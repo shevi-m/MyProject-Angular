@@ -22,24 +22,31 @@ export class SignIn implements OnInit {
   constructor(public _usersService: UsersService, private router: Router) { }
   ngOnInit(): void { }
 
-  signingIn() {
-    console.log(this.signInForm.value);
-    this._usersService.signingIn(this.signInForm.value).subscribe({
-      next: (res) => {
-        console.log(res);
-         alert("התחברת בהצלחה!");
-        localStorage.setItem("userId",res.id );
-        this.router.navigate(["/my-account"]);
-      },
-      error: (err) => {
-        console.log(err);
-        console.log("no no no");
-        
-        // alert("אימייל או סיסמה שגויים, נסה שוב.");
-      }
-    })
+  
 
+  signIn(){
+    this._usersService.signIn(this.signInForm)
   }
+
+  // signingIn() {
+  //   // console.log(this.signInForm.value);
+  //   this._usersService.signingIn(this.signInForm.value).subscribe({
+  //     next: (res) => {
+  //       console.log(res);
+  //       alert("התחברת בהצלחה!");
+  //       localStorage.setItem("userId", res.id);
+  //       this.router.navigate(["/my-account"]);
+  //     },
+  //     error: (err) => {
+  //       if (err.status === 409) {
+  //         alert('שגיאה: משתמש אחר כבר מחובר למערכת!');
+  //       }
+  //       // console.log(err);
+  //       console.log("no no no");
+  //     }
+  //   })
+
+  // }
 
 
 }

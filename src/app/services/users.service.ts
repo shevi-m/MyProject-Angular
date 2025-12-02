@@ -5,12 +5,14 @@ import { Observable } from 'rxjs';
 import SignIn from '../models/signIn.model';
 import SignUp from '../models/signUp.model';
 import { Users } from '../models/users.model';
+import { Router } from '@angular/router';
+import { FormGroup } from '@angular/forms';
 
 @Injectable({
   providedIn: 'root'
 })
 export class UsersService {
-  constructor(private http: HttpClient) { }
+  constructor(private http: HttpClient, private _router: Router) { }
 
   private baseUrl = 'http://localhost:8080/api/users';
   getUsers() : Observable<any>{
@@ -23,7 +25,7 @@ export class UsersService {
   }
 
   singingUp(signUp:FormData) : Observable<any>{
-    return this.http.post<any>(`${this.baseUrl}/signUp`,signUp,  { withCredentials: true });
+    return this.http.post<any>(`${this.baseUrl}/signUp`,signUp);
   }
 
   // getThoughtsByUserId(userId: Number): Observable<any>{
@@ -35,8 +37,47 @@ export class UsersService {
   }
 
   //לעשות פונקציה כזו בJAVA
-  signingOut(userId: number): Observable<any>{
-    return this.http.post<any>(`${this.baseUrl}/signOut`,{userId});
+  // signingOut(userId: number): Observable<any>{
+  //   return this.http.post<any>(`${this.baseUrl}/signOut`,{userId});
+  // }
+  signingOut(): Observable<any> {
+    return this.http.post(`${this.baseUrl}/signOut`, {}, { responseType: 'text' as 'json' });
   }
   
+
+  signOut(): void {
+    this.signingOut().subscribe({
+      next: (res) => {
+        console.log("Signed out successfully", res);
+        localStorage.removeItem("userId");
+        alert("Signed out successfully")
+      },
+      error: (err) => {
+        console.log("Error signing out", err);
+      }
+    });
+  }
+
+    signIn(signInForm : FormGroup) {
+    // console.log(this.signInForm.value);
+    this.signingIn(signInForm.value).subscribe({
+      next: (res) => {
+        console.log(res);
+        alert("התחברת בהצלחה!");
+        localStorage.setItem("userId", res.id);
+        this._router.navigate(["/my-account"]);
+      },
+      error: (err) => {
+        if (err.status === 409) {
+          alert('שגיאה: משתמש אחר כבר מחובר למערכת!');
+        }
+        // console.log(err);
+        console.log("no no no");
+      }
+    })
+
+  }
+
+
+
 }
